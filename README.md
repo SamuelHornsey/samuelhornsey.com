@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# samuelhornsey.com
 
-## Getting Started
+The personal website of Samuel Hornsey — a software and platform engineer. It includes a home page with an overview and skills, plus an about page covering background, projects, and contact links.
 
-First, run the development server:
+## Tech stack
+
+- [Next.js](https://nextjs.org/) 14 (App Router)
+- [React](https://react.dev/) 18
+- [TypeScript](https://www.typescriptlang.org/)
+- CSS Modules for styling
+- [`next-themes`](https://github.com/pacocoursey/next-themes) for light/dark mode
+- [`@dev.icons/react`](https://www.npmjs.com/package/@dev.icons/react) for technology icons
+- Deployed on [Vercel](https://vercel.com/)
+
+## Getting started
+
+This project uses **Node.js** and **npm**. Node.js 18.17 or newer is required by Next.js 14.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page reloads automatically as you edit source files.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command         | Description                              |
+| --------------- | ---------------------------------------- |
+| `npm run dev`   | Start the development server             |
+| `npm run build` | Create a production build                |
+| `npm run start` | Serve the production build locally       |
+| `npm run lint`  | Run ESLint via `next lint`               |
 
-## Learn More
+There is currently no automated test suite. Verify changes with `npm run lint` and `npm run build`.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+├── app/
+│   ├── layout.tsx        # Root layout: fonts, metadata, theme provider
+│   ├── page.tsx          # Home page
+│   ├── globals.css       # Global styles
+│   └── about/
+│       └── page.tsx      # About page
+└── components/
+    ├── nav/              # Site navigation and theme toggle
+    ├── section/          # Shared section wrapper
+    ├── skill/            # Skill card (icon + star rating)
+    ├── project/          # Project card
+    └── footer/           # Footer
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Components are grouped by feature and keep their styles in a co-located CSS module (for example `skill.tsx` and `skill.module.css`). The `@/*` path alias maps to `src/*`.
 
-## Deploy on Vercel
+## Routes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/` — Home: introduction and skills
+- `/about` — About: background, projects, and contact links
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Deployment
+
+The site is deployed on Vercel. No custom configuration is required — Vercel detects Next.js and runs the appropriate build automatically. Pushes to the main branch are deployed to production.
+
+## Documentation
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Next.js deployment documentation](https://nextjs.org/docs/deployment)
