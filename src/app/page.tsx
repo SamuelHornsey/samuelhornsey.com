@@ -10,6 +10,8 @@ import {
   MicrosoftAzure,
   Kubernetes,
   Go,
+  Cloudflare,
+  GoogleCloud,
 } from "@dev.icons/react";
 
 import Nav from "@/components/nav/nav";
@@ -89,6 +91,16 @@ export default function Home() {
             src={<Kubernetes size={60} alt="Skill" />}
             stars={4}
             skill="Kubernetes"
+          />
+          <Skill
+            src={<Cloudflare size={60} alt="Skill" />}
+            stars={3}
+            skill="Cloudflare"
+          />
+          <Skill
+            src={<GoogleCloud size={60} alt="Skill" />}
+            stars={4}
+            skill="GCP"
           />
         </div>
       </Section>
