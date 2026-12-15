@@ -12,6 +12,8 @@ import {
   Go,
   CloudflareIcon,
   GoogleCloud,
+  Postgresql,
+  Argo,
 } from "@dev.icons/react";
 
 import Nav from "@/components/nav/nav";
@@ -101,6 +103,16 @@ export default function Home() {
             src={<GoogleCloud size={60} alt="Skill" />}
             stars={4}
             skill="Google Cloud Platform"
+          />
+          <Skill
+            src={<Postgresql size={60} alt="Skill" />}
+            stars={4}
+            skill="PostgreSQL"
+          />
+          <Skill
+            src={<Argo size={60} alt="Skill" />}
+            stars={3}
+            skill="ArgoCD"
           />
         </div>
       </Section>
